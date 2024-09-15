@@ -1,0 +1,32 @@
+FROM library/debian:bookworm-slim AS keyring
+USER root
+
+WORKDIR /tmp/pp2host
+ADD http://procyon.ddns.net:8080/propilkki_pub.gpg.key .
+RUN apt-get update \
+  && apt-get --yes --no-install-recommends install \
+  gpg \
+  gpg-agent \
+  && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
+  && gpg --no-default-keyring --keyring ./procyon_temp.gpg \
+  --import propilkki_pub.gpg.key \
+  && gpg --no-default-keyring --keyring ./procyon_temp.gpg \
+  --export --output /etc/apt/keyrings/procyon-archive-keyring.gpg
+
+FROM library/debian:bookworm-slim AS final
+USER root
+
+COPY --from=keyring /etc/apt/keyrings /etc/apt/keyrings
+RUN echo "deb [signed-by=/etc/apt/keyrings/procyon-archive-keyring.gpg arch=armhf] http://procyon.ddns.net:8080/repos/apt/debian buster main" > /etc/apt/sources.list.d/procyon.list \
+  && dpkg --add-architecture armhf \
+  && apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
+  pp2host \
+  && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
+  && groupadd --gid 1000 pp2host \
+  && useradd --uid 1000 --gid 1000 --system pp2host
+
+EXPOSE 4500/tcp
+
+USER pp2host
+CMD ["service start pp2host"]
