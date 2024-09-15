@@ -29,4 +29,4 @@ RUN echo "deb [signed-by=/etc/apt/keyrings/procyon-archive-keyring.gpg arch=armh
 EXPOSE 4500/tcp
 
 USER pp2host
-CMD ["service start pp2host"]
+CMD ["service", "pp2host", "start"]
