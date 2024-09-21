@@ -1,0 +1,22 @@
+{
+  "name": "Docker in Docker",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true",
+      "moby": "false"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.hcl"
+      ]
+    }
+  },
+  "forwardPorts": [
+    "4500:4500"
+  ],
+  "postCreateCommand": "docker pull wagoodman/dive:v0.12 && alias dive=\"docker run --tty --interactive --rm --volume /var/run/docker.sock:/var/run/docker.sock wagoodman/dive\"",
+}
