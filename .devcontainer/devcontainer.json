@@ -11,12 +11,13 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "hashicorp.hcl"
+        "hashicorp.hcl",
+        "SonarSource.sonarlint-vscode"
       ]
     }
   },
   "forwardPorts": [
     "4500:4500"
   ],
-  "postCreateCommand": "docker pull wagoodman/dive:v0.12 && alias dive=\"docker run --tty --interactive --rm --volume /var/run/docker.sock:/var/run/docker.sock wagoodman/dive\"",
+  "postCreateCommand": "docker buildx create --use && docker run --privileged --rm tonistiigi/binfmt --install amd64,arm64"
 }

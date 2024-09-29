@@ -1,6 +1,11 @@
 target "pp2host" {
-  context = "pp2host"
-  dockerfile = "Dockerfile.pp2host"
+  args = {
+    "USER_NAME" = "pp2host"
+  }
+  dockerfile = "Dockerfile"
   tags = ["vppiet/pp2host:latest"]
-  platforms = ["linux/arm64"]
+  platforms = [
+    "linux/amd64",
+    "linux/arm64"
+  ]
 }
