@@ -40,6 +40,7 @@ USER $USER_NAME
 
 WORKDIR /etc/pp2host
 ENTRYPOINT [ \
+  "stdbuf", "--output=L", \
   "/usr/sbin/pp2host", \
   "-start", \
   "-pid", "/var/run/pp2host/pp2host.pid", \
