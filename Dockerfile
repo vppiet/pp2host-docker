@@ -36,16 +36,9 @@ RUN case "$TARGETARCH" in \
   && mkdir -p /var/run/pp2host \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
+COPY ./docker-entrypoint.sh /usr/local/bin
+
 USER $USER_NAME
 
 WORKDIR /etc/pp2host
-ENTRYPOINT [ \
-  "stdbuf", "--output=L", \
-  "/usr/sbin/pp2host", \
-  "-start", \
-  "-pid", "/var/run/pp2host/pp2host.pid", \
-  "-pathdata", "/usr/share/pp2host", \
-  "-pathsettings", "/etc/pp2host/pp2host.conf", \
-  "-pathlogs", "/etc/pp2host/static", \
-  "-pathtemp", "/etc/pp2host/static" \
-  ]
+ENTRYPOINT ["docker-entrypoint.sh"]
