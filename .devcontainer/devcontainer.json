@@ -12,12 +12,14 @@
     "vscode": {
       "extensions": [
         "hashicorp.hcl",
-        "SonarSource.sonarlint-vscode"
+        "SonarSource.sonarlint-vscode",
+        "timonwong.shellcheck"
       ]
     }
   },
-  "forwardPorts": [
-    "4500:4500"
+  "appPort": [
+    "4500:4500/tcp",
+    "4500:4500/udp"
   ],
   "postCreateCommand": "docker buildx create --use && docker run --privileged --rm tonistiigi/binfmt --install amd64,arm64"
 }
