@@ -29,6 +29,7 @@ RUN case "$TARGETARCH" in \
   && if [ "$PP2HOST_ARCH" = "armhf" ]; then dpkg --add-architecture "$PP2HOST_ARCH"; fi \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
+  curl \
   pp2host \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
   && groupadd --system "$USER_NAME" \
@@ -42,3 +43,4 @@ USER $USER_NAME
 EXPOSE 4500/tcp 4500/udp
 WORKDIR /etc/pp2host
 ENTRYPOINT ["docker-entrypoint.sh"]
+HEALTHCHECK CMD ["curl", "http://localhost:4500"]
