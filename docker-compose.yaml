@@ -11,4 +11,3 @@ services:
 
 volumes:
   pp2host_data:
-    driver: local
