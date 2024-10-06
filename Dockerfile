@@ -39,6 +39,6 @@ RUN case "$TARGETARCH" in \
 COPY ./docker-entrypoint.sh /usr/local/bin
 
 USER $USER_NAME
-
+EXPOSE 4500/tcp 4500/udp
 WORKDIR /etc/pp2host
 ENTRYPOINT ["docker-entrypoint.sh"]
