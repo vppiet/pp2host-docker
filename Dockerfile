@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM library/debian:bookworm-slim AS keyring
 USER root
 
