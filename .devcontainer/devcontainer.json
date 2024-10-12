@@ -13,7 +13,8 @@
       "extensions": [
         "hashicorp.hcl",
         "SonarSource.sonarlint-vscode",
-        "timonwong.shellcheck"
+        "timonwong.shellcheck",
+        "GitHub.vscode-github-actions"
       ]
     }
   },
