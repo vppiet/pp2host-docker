@@ -15,10 +15,11 @@ RUN apt-get update \
   --export --output /etc/apt/keyrings/procyon-archive-keyring.gpg
 
 FROM library/debian:bookworm-slim AS runtime
-USER root
 ARG TARGETARCH
 ARG USER_NAME=pp2host
 ARG PP2HOST_APT_VERSION
+
+USER root
 
 COPY --from=keyring /etc/apt/keyrings /etc/apt/keyrings
 RUN case "$TARGETARCH" in \
@@ -40,9 +41,10 @@ RUN case "$TARGETARCH" in \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
 COPY ./docker-entrypoint.sh /usr/local/bin
+EXPOSE 4500/tcp 4500/udp
 
 USER $USER_NAME
-EXPOSE 4500/tcp 4500/udp
+
 WORKDIR /etc/pp2host
 ENTRYPOINT ["docker-entrypoint.sh"]
 HEALTHCHECK CMD ["curl", "http://localhost:4500"]
