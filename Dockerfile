@@ -18,6 +18,7 @@ FROM library/debian:bookworm-slim AS runtime
 USER root
 ARG TARGETARCH
 ARG USER_NAME=pp2host
+ARG PP2HOST_APT_VERSION
 
 COPY --from=keyring /etc/apt/keyrings /etc/apt/keyrings
 RUN case "$TARGETARCH" in \
@@ -31,7 +32,7 @@ RUN case "$TARGETARCH" in \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
   curl \
-  pp2host \
+  pp2host="$PP2HOST_APT_VERSION" \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
   && groupadd --system "$USER_NAME" \
   && useradd --gid "$USER_NAME" --system --no-create-home "$USER_NAME" \
