@@ -2,7 +2,7 @@
 
 config_path=/etc/pp2host/pp2host.conf
 
-# shellcheck source=pp2host.conf
+# shellcheck source=/dev/null
 [[ -r $config_path && -s $config_path ]] && source $config_path
 
 ARGS=(
