@@ -51,6 +51,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           context: .
+          labels: ${{ steps.meta.outputs.labels }}
+          platforms: linux/amd64,linux/amd64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
