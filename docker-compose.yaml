@@ -1,7 +1,7 @@
 services:
   pp2host:
     container_name: pp2host
-    image: vppiet/pp2host:latest
+    image: ghcr.io/vppiet/pp2host-docker:latest
     ports:
       - 4500:4500/tcp
       - 4500:4500/udp
