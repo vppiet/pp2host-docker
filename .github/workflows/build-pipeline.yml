@@ -5,10 +5,18 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{github.repository}}
+  IMAGE_NAME: ${{ github.repository }}
 
 on:
+  push:
+    branches: main
+    paths:
+      - 'Dockerfile'
+      - 'docker-entrypoint.sh'
   pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'docker-entrypoint.sh'
 
 jobs:
   build-and-push-image:
@@ -40,6 +48,8 @@ jobs:
         id: push
         uses: docker/build-push-action@v6
         with:
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
