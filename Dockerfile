@@ -17,14 +17,13 @@ RUN apt-get update \
 FROM library/debian:bookworm-slim AS runtime
 ARG TARGETARCH
 ARG USER_NAME=pp2host
-ARG PP2HOST_APT_VERSION
 
 USER root
 
 COPY --from=keyring /etc/apt/keyrings /etc/apt/keyrings
 RUN case "$TARGETARCH" in \
-  "amd64")  PP2HOST_ARCH=amd64 ;; \
-  "arm64")  PP2HOST_ARCH=armhf ;; \
+  "amd64")  PP2HOST_ARCH=amd64 PP2HOST_DEB_REV=-1+deb10 ;; \
+  "arm64")  PP2HOST_ARCH=armhf PP2HOST_DEB_REV=-1+deb8 ;; \
   *)        echo "Unsupported architecture: $TARGETARCH" >&2 && return 1 ;; \
   esac \
   && echo "deb [signed-by=/etc/apt/keyrings/procyon-archive-keyring.gpg arch=$PP2HOST_ARCH] \
@@ -33,11 +32,12 @@ RUN case "$TARGETARCH" in \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
   curl \
-  pp2host="$PP2HOST_APT_VERSION" \
+  pp2host=1.9.3"$PP2HOST_DEB_REV" \
+  rust-coreutils:"$PP2HOST_ARCH" \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
   && groupadd --system "$USER_NAME" \
   && useradd --gid "$USER_NAME" --system --no-create-home "$USER_NAME" \
-  && mkdir -p /var/run/pp2host \
+  && mkdir --parents /var/run/pp2host \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
 COPY ./docker-entrypoint.sh /usr/local/bin
