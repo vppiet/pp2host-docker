@@ -28,4 +28,4 @@ ARGS=(
 [[ "$PUBLIC" = "no" ]] && ARGS+=("-nopublic")
 [[ "$PUBLIC_WEB" = "no" ]] && ARGS+=("-hideweb")
 
-exec stdbuf --output=L /usr/sbin/pp2host "${ARGS[@]}"
+exec coreutils stdbuf --error=L --output=L /usr/sbin/pp2host "${ARGS[@]}"

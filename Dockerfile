@@ -33,6 +33,7 @@ RUN case "$TARGETARCH" in \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
   curl \
   pp2host=1.9.3"$PP2HOST_DEB_REV" \
+  rust-coreutils:"$PP2HOST_ARCH" \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
   && groupadd --system "$USER_NAME" \
   && useradd --gid "$USER_NAME" --system --no-create-home "$USER_NAME" \
