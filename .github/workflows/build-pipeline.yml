@@ -13,10 +13,6 @@ on:
     paths:
       - 'Dockerfile'
       - 'docker-entrypoint.sh'
-  pull_request:
-    paths:
-      - 'Dockerfile'
-      - 'docker-entrypoint.sh'
 
 jobs:
   build-and-push-image:
