@@ -13,6 +13,8 @@ on:
     paths:
       - 'Dockerfile'
       - 'docker-entrypoint.sh'
+    tags:
+      - 'v*'
 
 jobs:
   build-and-push-image:
