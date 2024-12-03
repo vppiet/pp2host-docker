@@ -19,7 +19,7 @@
     }
   },
   "appPort": [
-    "4500:4500/tcp",
-    "4500:4500/udp"
-  ]
+    "4500:4500/tcp"
+  ],
+  "postCreateCommand": "echo 'alias build-amd64=\"docker buildx bake --set pp2host.platform=\"linux/amd64\" pp2host\"' >> ~/.bashrc"
 }

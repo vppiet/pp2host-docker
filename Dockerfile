@@ -42,7 +42,7 @@ RUN case "$TARGETARCH" in \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
 COPY ./docker-entrypoint.sh /usr/local/bin
-EXPOSE 4500/tcp 4500/udp
+EXPOSE 4500/tcp
 
 USER $USER_NAME
 
