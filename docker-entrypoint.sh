@@ -29,7 +29,7 @@ ARGS=(
   -pathsettings "{$config_dir/static}"
   -pathlogs "{$config_dir/static}"
   -pathtemp "{$config_dir/static}"
-  -port 4500
+  -port "$NETWORK_PORT"
   -hello "{$HELLO}"
   -playername "{$PLAYER_NAME}"
   -playernation "{$PLAYER_NATION}"
