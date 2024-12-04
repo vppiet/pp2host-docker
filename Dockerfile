@@ -41,11 +41,11 @@ RUN case "$TARGETARCH" in \
   && mkdir --parents /var/run/pp2host \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
-COPY ./docker-entrypoint.sh /usr/local/bin
+COPY ./docker-entrypoint.sh ./docker-healthcheck.sh /usr/local/bin/
 EXPOSE 4500/tcp
 
 USER $USER_NAME
 
 WORKDIR /etc/pp2host
 ENTRYPOINT ["docker-entrypoint.sh"]
-HEALTHCHECK CMD ["curl", "http://localhost:4500"]
+HEALTHCHECK CMD ["docker-healthcheck.sh"]
