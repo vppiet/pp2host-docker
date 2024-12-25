@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM library/debian:bookworm-slim AS keyring
+FROM docker.io/library/debian:bookworm-slim AS keyring
 USER root
 
 WORKDIR /tmp/pp2host
@@ -14,7 +14,7 @@ RUN apt-get update \
   && gpg --no-default-keyring --keyring ./procyon_temp.gpg \
   --export --output /etc/apt/keyrings/procyon-archive-keyring.gpg
 
-FROM library/debian:bookworm-slim AS runtime
+FROM docker.io/library/debian:bookworm-slim AS runtime
 ARG TARGETARCH
 ARG USER_NAME=pp2host
 
@@ -32,15 +32,18 @@ RUN case "$TARGETARCH" in \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
   curl \
+  locales \
   pp2host=1.9.3"$PP2HOST_DEB_REV" \
   pwgen \
   rust-coreutils:"$PP2HOST_ARCH" \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
+  && localedef --inputfile=en_US --force --charmap=UTF-8 --alias-file=/usr/share/locale/locale.alias en_US.UTF-8 \
   && groupadd --system "$USER_NAME" \
   && useradd --gid "$USER_NAME" --system --no-create-home "$USER_NAME" \
   && mkdir --parents /var/run/pp2host \
   && chown --recursive "$USER_NAME":"$USER_NAME" /var/run/pp2host /etc/pp2host
 
+ENV LANG=en_US.utf8
 COPY ./docker-entrypoint.sh ./docker-healthcheck.sh /usr/local/bin/
 EXPOSE 4500/tcp
 
