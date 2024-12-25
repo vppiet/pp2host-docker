@@ -3,7 +3,7 @@ target "pp2host" {
     "USER_NAME" = "pp2host"
   }
   dockerfile = "Dockerfile"
-  tags = ["vppiet/pp2host:1.9.3-2024.12.1"]
+  tags = ["vppiet/pp2host:1.9.3-2024.12.4"]
   platforms = [
     "linux/amd64",
     "linux/arm64"
