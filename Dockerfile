@@ -22,18 +22,18 @@ USER root
 
 COPY --from=keyring /etc/apt/keyrings /etc/apt/keyrings
 RUN case "$TARGETARCH" in \
-  "amd64")  PP2HOST_ARCH=amd64 PP2HOST_DEB_REV=-1+deb10 ;; \
-  "arm64")  PP2HOST_ARCH=armhf PP2HOST_DEB_REV=-1+deb8 ;; \
+  "amd64")  PP2HOST_ARCH=amd64 PP2HOST_DEB_REV=-1+deb11 ;; \
+  "arm64")  PP2HOST_ARCH=armhf PP2HOST_DEB_REV=-1+deb10 ;; \
   *)        echo "Unsupported architecture: $TARGETARCH" >&2 && return 1 ;; \
   esac \
   && echo "deb [signed-by=/etc/apt/keyrings/procyon-archive-keyring.gpg arch=$PP2HOST_ARCH] \
-  http://procyon.ddns.net:8080/repos/apt/debian buster main" > /etc/apt/sources.list.d/procyon.list \
+  http://procyon.ddns.net:8080/repos/apt/debian bookworm main" > /etc/apt/sources.list.d/procyon.list \
   && if [ "$PP2HOST_ARCH" = "armhf" ]; then dpkg --add-architecture "$PP2HOST_ARCH"; fi \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get --yes --no-install-recommends install \
   curl \
   locales \
-  pp2host=1.9.3"$PP2HOST_DEB_REV" \
+  pp2host=2.0.5"$PP2HOST_DEB_REV" \
   pwgen \
   rust-coreutils:"$PP2HOST_ARCH" \
   && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
