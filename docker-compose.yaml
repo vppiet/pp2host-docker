@@ -5,7 +5,6 @@ services:
     init: true
     ports:
       - 4500:4500/tcp
-      - 4500:4500/udp
     restart: unless-stopped
     volumes:
       - pp2host_data:/etc/pp2host
