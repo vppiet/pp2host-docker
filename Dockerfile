@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM docker.io/library/debian:bookworm-slim AS keyring
+FROM --platform=$BUILDPLATFORM docker.io/library/debian:bookworm-slim AS keyring
 USER root
 
 WORKDIR /tmp/pp2host
@@ -14,7 +14,7 @@ RUN apt-get update \
   && gpg --no-default-keyring --keyring ./procyon_temp.gpg \
   --export --output /etc/apt/keyrings/procyon-archive-keyring.gpg
 
-FROM docker.io/library/debian:bookworm-slim AS runtime
+FROM --platform=$TARGETPLATFORM docker.io/library/debian:bookworm-slim AS runtime
 ARG TARGETARCH
 ARG USER_NAME=pp2host
 
